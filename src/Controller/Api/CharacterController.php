@@ -664,7 +664,12 @@ class CharacterController extends AbstractController
         $character->getName()
       ));
 
-    $mailer->send($mail);
+    try {
+      $mailer->send($mail);
+    } catch (\Throwable $e) {
+      // Un mail qui échoue ne doit pas bloquer la modération.
+      error_log('Echec envoi mail (validation personnage) : ' . $e->getMessage());
+    }
   }
 
 
@@ -692,7 +697,12 @@ class CharacterController extends AbstractController
         $reason
       ));
 
-    $mailer->send($mail);
+    try {
+      $mailer->send($mail);
+    } catch (\Throwable $e) {
+      // Un mail qui échoue ne doit pas bloquer la modération.
+      error_log('Echec envoi mail (refus personnage) : ' . $e->getMessage());
+    }
   }
 
 
