@@ -45,7 +45,7 @@ class ContactController extends AbstractController
     }
 
     $mail = (new Email())
-      ->from('no-reply@fantasyrealm-online.com')
+      ->from('fantasyrealmonline.noreply@gmail.com')
       ->to('support@fantasyrealm-online.com')
       ->replyTo($email)
       ->subject('Nouveau message de contact')

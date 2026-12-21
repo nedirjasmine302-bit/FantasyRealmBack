@@ -302,7 +302,7 @@ class CommentController extends AbstractController
     $characterName = $comment->getCharacter()?->getName() ?? 'un personnage';
 
     $mail = (new Email())
-      ->from('no-reply@fantasyrealm-online.com')
+      ->from('fantasyrealmonline.noreply@gmail.com')
       ->to($author->getEmail())
       ->subject('Votre commentaire a été validé')
       ->text(sprintf(
@@ -327,7 +327,7 @@ class CommentController extends AbstractController
     $characterName = $comment->getCharacter()?->getName() ?? 'un personnage';
 
     $mail = (new Email())
-      ->from('no-reply@fantasyrealm-online.com')
+      ->from('fantasyrealmonline.noreply@gmail.com')
       ->to($author->getEmail())
       ->subject('Votre commentaire a été refusé')
       ->text(sprintf(

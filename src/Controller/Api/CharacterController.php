@@ -655,7 +655,7 @@ class CharacterController extends AbstractController
     }
 
     $mail = (new Email())
-      ->from('no-reply@fantasyrealm-online.com')
+      ->from('fantasyrealmonline.noreply@gmail.com')
       ->to($creator->getEmail())
       ->subject('Votre personnage a été validé')
       ->text(sprintf(
@@ -678,7 +678,7 @@ class CharacterController extends AbstractController
     }
 
     $mail = (new Email())
-      ->from('no-reply@fantasyrealm-online.com')
+      ->from('fantasyrealmonline.noreply@gmail.com')
       ->to($creator->getEmail())
       ->subject('Votre personnage a été refusé')
       ->text(sprintf(

@@ -444,7 +444,7 @@ class AuthController extends AbstractController
     $em->flush();
 
     $emailMessage = (new Email())
-      ->from('no-reply@fantasyrealm-online.com')
+      ->from('fantasyrealmonline.noreply@gmail.com')
       ->to($user->getEmail())
       ->subject('Votre mot de passe temporaire')
       ->text(sprintf(
