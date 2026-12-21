@@ -18,9 +18,9 @@ framework:
             messenger.bus.default: []
 
         routing:
-            # Emails envoyés en asynchrone pour ne pas bloquer la réponse HTTP.
-            # Un worker les traite en arrière-plan : php bin/console messenger:consume async
-            Symfony\Component\Mailer\Messenger\SendEmailMessage: async
+            # Emails envoyés en synchrone : l'API Brevo (HTTP) est rapide, pas besoin de worker.
+            # Pour repasser en asynchrone, décommenter et lancer : php bin/console messenger:consume async
+            # Symfony\Component\Mailer\Messenger\SendEmailMessage: async
             Symfony\Component\Notifier\Message\ChatMessage: async
             Symfony\Component\Notifier\Message\SmsMessage: async
 
