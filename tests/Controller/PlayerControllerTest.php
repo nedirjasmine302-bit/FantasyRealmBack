@@ -27,9 +27,14 @@ class PlayerControllerTest extends WebTestCase
     $connection->executeStatement('SET FOREIGN_KEY_CHECKS=1;');
   }
 
-  private function get(string $url)
+  private function get(string $url, ?string $token = null)
   {
-    $this->client->request('GET', $url);
+    $headers = [];
+    if ($token) {
+      $headers['HTTP_AUTHORIZATION'] = 'Bearer ' . $token;
+    }
+
+    $this->client->request('GET', $url, [], [], $headers);
 
     return $this->client->getResponse();
   }
@@ -137,9 +142,9 @@ class PlayerControllerTest extends WebTestCase
   public function testListPlayersIsPublic(): void
   {
     $this->createUser('player@mail.fr', 'Player', []);
-    $this->createUser('employer@mail.fr', 'Employer', ['ROLE_EMPLOYER']);
+    $token = $this->tokenFor($this->createUser('employer@mail.fr', 'Employer', ['ROLE_EMPLOYER']));
 
-    $response = $this->get('/api/players');
+    $response = $this->get('/api/players', $token);
     $data = json_decode($response->getContent(), true);
 
     $this->assertEquals(200, $response->getStatusCode());
@@ -154,9 +159,9 @@ class PlayerControllerTest extends WebTestCase
     $this->createUser('player1@mail.fr', 'Player1', []);
     $this->createUser('player2@mail.fr', 'Player2', []);
     $this->createUser('employer@mail.fr', 'Employer', ['ROLE_EMPLOYER']);
-    $this->createUser('admin@mail.fr', 'Admin', ['ROLE_ADMIN']);
+    $token = $this->tokenFor($this->createUser('admin@mail.fr', 'Admin', ['ROLE_ADMIN']));
 
-    $response = $this->get('/api/players');
+    $response = $this->get('/api/players', $token);
     $data = json_decode($response->getContent(), true);
 
     $this->assertEquals(200, $response->getStatusCode());
@@ -251,7 +256,7 @@ class PlayerControllerTest extends WebTestCase
     $this->assertTrue($data['success']);
     $this->assertEquals('Joueur supprimé.', $data['message']);
 
-    $list = json_decode($this->get('/api/players')->getContent(), true);
+    $list = json_decode($this->get('/api/players', $token)->getContent(), true);
     $this->assertCount(0, $list['players']);
   }
 

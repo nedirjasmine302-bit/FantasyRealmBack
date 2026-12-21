@@ -229,7 +229,17 @@ CREATE TABLE `user` (
 
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
-INSERT INTO `user` VALUES (28,'aldric@fantasyrealm.com','OmbreNoire42','$2y$10$4/kNqM51HTxfMzeViY5ZCewJoVgwUv0nifkXc0THOSgHMrOuDDLay','2026-06-02 10:15:00',NULL,NULL,'[]',1),(29,'elowen@fantasyrealm.com','FeeDeLune','$2y$10$r1duhZFuAHuvSibtLTDuRu8Vqrxc4oUrNERHhNhfRbgVrGxaaAexu','2026-06-18 14:40:00',NULL,NULL,'[]',1),(30,'bastien@fantasyrealm.com','LoupDacier','$2y$10$2Uq5/1NhRjLYyyInurbAo.h2deooVgwd8giKavHqQl.Kv/AUz4Mbm','2026-07-05 09:05:00',NULL,NULL,'[]',1),(31,'lucas@fantasyrealm.com','l_moreau','$2y$10$tZImCH5pTRbMr1RbOz8rJONMSBWoqwuCWkZ9n560IP9n35IcAHFx6','2026-05-10 08:30:00',NULL,NULL,'[\"ROLE_EMPLOYER\"]',1),(32,'marie@fantasyrealm.com','m_dubois','$2y$10$zYE7BBDxM1W5oQSv5xu7K.u3ig3BX2qdkMLmBddojTewbeGZgfhHS','2026-05-12 08:30:00',NULL,NULL,'[\"ROLE_EMPLOYER\"]',1),(33,'nathan@fantasyrealm.com','n_lefevre','$2y$10$cAjRKsZysQxum318n.jNTewP.W7f0OaG.P/CSYUobnfR8o84sJ0q6','2026-05-15 08:30:00',NULL,NULL,'[\"ROLE_EMPLOYER\"]',1),(34,'admin@fantasyrealm.com','a_rousseau','$2y$10$3LmRSiky30/WuQQ42uJIL.TiifMSMFSLBZK3OiinnoeI9OzwVcmcO','2026-05-01 08:00:00',NULL,NULL,'[\"ROLE_ADMIN\"]',1),(36,'tueurdetrolls@fantasyrealm.com','TueurDeTrolls','$2y$10$GZRbFW04TAYipY9iCi2mkuD6yphMzqD1tXCkeUkLOJKYtBJa986K2','2026-06-25 12:00:00',NULL,NULL,'[]',0),(37,'dragonxx99@fantasyrealm.com','DragonXx99','$2y$10$VVURNKjEWwuQ8Uz5TT3D7eTFXUp4U56u11bnzrGcN9VIT8axiCAyS','2026-07-08 12:00:00',NULL,NULL,'[]',0),(38,'c.girard@fantasyrealm.com','c_girard','$2y$10$JeUzFaF6kV8qv7jySxHg9uYOfiEMlVeHE0QW0nB/5xU8bKMOO9RWS','2026-05-20 08:30:00',NULL,NULL,'[\"ROLE_EMPLOYER\"]',0);
+INSERT INTO `user` VALUES
+  (28,'aldric@fantasyrealm.com','OmbreNoire42','$2y$10$4/kNqM51HTxfMzeViY5ZCewJoVgwUv0nifkXc0THOSgHMrOuDDLay','2026-06-02 10:15:00',NULL,NULL,'[]',1),
+  (29,'elowen@fantasyrealm.com','FeeDeLune','$2y$10$r1duhZFuAHuvSibtLTDuRu8Vqrxc4oUrNERHhNhfRbgVrGxaaAexu','2026-06-18 14:40:00',NULL,NULL,'[]',1),
+  (30,'bastien@fantasyrealm.com','LoupDacier','$2y$10$2Uq5/1NhRjLYyyInurbAo.h2deooVgwd8giKavHqQl.Kv/AUz4Mbm','2026-07-05 09:05:00',NULL,NULL,'[]',1),
+  (31,'lucas@fantasyrealm.com','l_moreau','$2y$10$tZImCH5pTRbMr1RbOz8rJONMSBWoqwuCWkZ9n560IP9n35IcAHFx6','2026-05-10 08:30:00',NULL,NULL,'[\"ROLE_EMPLOYER\"]',1),
+  (32,'marie@fantasyrealm.com','m_dubois','$2y$10$zYE7BBDxM1W5oQSv5xu7K.u3ig3BX2qdkMLmBddojTewbeGZgfhHS','2026-05-12 08:30:00',NULL,NULL,'[\"ROLE_EMPLOYER\"]',1),
+  (33,'nathan@fantasyrealm.com','n_lefevre','$2y$10$cAjRKsZysQxum318n.jNTewP.W7f0OaG.P/CSYUobnfR8o84sJ0q6','2026-05-15 08:30:00',NULL,NULL,'[\"ROLE_EMPLOYER\"]',1),
+  (34,'admin@fantasyrealm.com','a_rousseau','$2y$10$3LmRSiky30/WuQQ42uJIL.TiifMSMFSLBZK3OiinnoeI9OzwVcmcO','2026-05-01 08:00:00',NULL,NULL,'[\"ROLE_ADMIN\"]',1),
+  (36,'tueurdetrolls@fantasyrealm.com','TueurDeTrolls','$2y$10$GZRbFW04TAYipY9iCi2mkuD6yphMzqD1tXCkeUkLOJKYtBJa986K2','2026-06-25 12:00:00',NULL,NULL,'[]',0),
+  (37,'dragonxx99@fantasyrealm.com','DragonXx99','$2y$10$VVURNKjEWwuQ8Uz5TT3D7eTFXUp4U56u11bnzrGcN9VIT8axiCAyS','2026-07-08 12:00:00',NULL,NULL,'[]',0),
+  (38,'c.girard@fantasyrealm.com','c_girard','$2y$10$JeUzFaF6kV8qv7jySxHg9uYOfiEMlVeHE0QW0nB/5xU8bKMOO9RWS','2026-05-20 08:30:00',NULL,NULL,'[\"ROLE_EMPLOYER\"]',0);
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

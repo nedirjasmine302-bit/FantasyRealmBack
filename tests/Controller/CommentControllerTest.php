@@ -39,9 +39,14 @@ class CommentControllerTest extends WebTestCase
     return $this->client->getResponse();
   }
 
-  private function get(string $url)
+  private function get(string $url, ?string $token = null)
   {
-    $this->client->request('GET', $url);
+    $headers = [];
+    if ($token) {
+      $headers['HTTP_AUTHORIZATION'] = 'Bearer ' . $token;
+    }
+
+    $this->client->request('GET', $url, [], [], $headers);
 
     return $this->client->getResponse();
   }
@@ -229,8 +234,9 @@ class CommentControllerTest extends WebTestCase
     $this->createComment($user, $character, 'valid');
     $this->createComment($user, $character, 'pending');
     $this->createComment($user, $character, 'refused');
+    $token = $this->tokenFor($this->createUser('employer@mail.fr', 'Employer', ['ROLE_EMPLOYER']));
 
-    $response = $this->get('/api/comments');
+    $response = $this->get('/api/comments', $token);
     $data = json_decode($response->getContent(), true);
 
     $this->assertEquals(200, $response->getStatusCode());
@@ -245,8 +251,9 @@ class CommentControllerTest extends WebTestCase
     $user = $this->createUser();
     $character = $this->createCharacter($user);
     $comment = $this->createComment($user, $character, 'pending');
+    $token = $this->tokenFor($this->createUser('employer@mail.fr', 'Employer', ['ROLE_EMPLOYER']));
 
-    $response = $this->get('/api/comments/' . $comment->getId());
+    $response = $this->get('/api/comments/' . $comment->getId(), $token);
     $data = json_decode($response->getContent(), true);
 
     $this->assertEquals(200, $response->getStatusCode());
@@ -257,7 +264,9 @@ class CommentControllerTest extends WebTestCase
 
   public function testShowCommentNotFound(): void
   {
-    $response = $this->get('/api/comments/999999');
+    $token = $this->tokenFor($this->createUser('employer@mail.fr', 'Employer', ['ROLE_EMPLOYER']));
+
+    $response = $this->get('/api/comments/999999', $token);
 
     $this->assertEquals(404, $response->getStatusCode());
   }
@@ -391,7 +400,7 @@ class CommentControllerTest extends WebTestCase
 
     $this->assertEquals(200, $response->getStatusCode());
     $this->assertTrue($data['success']);
-    $this->assertEquals(404, $this->get('/api/comments/' . $id)->getStatusCode());
+    $this->assertEquals(404, $this->get('/api/comments/' . $id, $token)->getStatusCode());
   }
 
   public function testRejectSendsMailToAuthor(): void

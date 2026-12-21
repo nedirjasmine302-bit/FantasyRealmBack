@@ -29,9 +29,14 @@ class EmployerControllerTest extends WebTestCase
     $connection->executeStatement('SET FOREIGN_KEY_CHECKS=1;');
   }
 
-  private function get(string $url)
+  private function get(string $url, ?string $token = null)
   {
-    $this->client->request('GET', $url);
+    $headers = [];
+    if ($token) {
+      $headers['HTTP_AUTHORIZATION'] = 'Bearer ' . $token;
+    }
+
+    $this->client->request('GET', $url, [], [], $headers);
 
     return $this->client->getResponse();
   }
@@ -158,8 +163,9 @@ class EmployerControllerTest extends WebTestCase
   {
     $this->createUser('employer@mail.fr', 'Employer', ['ROLE_EMPLOYER']);
     $this->createUser('player@mail.fr', 'Player', []);
+    $token = $this->tokenFor($this->createUser('admin@mail.fr', 'Admin', ['ROLE_ADMIN']));
 
-    $response = $this->get('/api/employers');
+    $response = $this->get('/api/employers', $token);
     $data = json_decode($response->getContent(), true);
 
     $this->assertEquals(200, $response->getStatusCode());
@@ -174,9 +180,9 @@ class EmployerControllerTest extends WebTestCase
     $this->createUser('employer1@mail.fr', 'Employer1', ['ROLE_EMPLOYER']);
     $this->createUser('employer2@mail.fr', 'Employer2', ['ROLE_EMPLOYER']);
     $this->createUser('player@mail.fr', 'Player', []);
-    $this->createUser('admin@mail.fr', 'Admin', ['ROLE_ADMIN']);
+    $token = $this->tokenFor($this->createUser('admin@mail.fr', 'Admin', ['ROLE_ADMIN']));
 
-    $response = $this->get('/api/employers');
+    $response = $this->get('/api/employers', $token);
     $data = json_decode($response->getContent(), true);
 
     $this->assertEquals(200, $response->getStatusCode());
@@ -271,7 +277,7 @@ class EmployerControllerTest extends WebTestCase
     $this->assertTrue($data['success']);
     $this->assertEquals('Employé supprimé.', $data['message']);
 
-    $list = json_decode($this->get('/api/employers')->getContent(), true);
+    $list = json_decode($this->get('/api/employers', $token)->getContent(), true);
     $this->assertCount(0, $list['employers']);
   }
 

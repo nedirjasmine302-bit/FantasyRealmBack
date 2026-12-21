@@ -682,7 +682,11 @@ class CharacterController extends AbstractController
       ->to($creator->getEmail())
       ->subject('Votre personnage a été refusé')
       ->text(sprintf(
-        "Bonjour %s,\n\nVotre personnage \"%s\" n'a pas été validé et a été supprimé.\n\nMotif du refus :\n%s\n\nVous pouvez créer un nouveau personnage en tenant compte de cette remarque.\n\nÀ bientôt sur FantasyRealm Online !",
+        "Bonjour %s,\n\n"
+        . "Votre personnage \"%s\" n'a pas été validé et a été supprimé.\n\n"
+        . "Motif du refus :\n%s\n\n"
+        . "Vous pouvez créer un nouveau personnage en tenant compte de cette remarque.\n\n"
+        . "À bientôt sur FantasyRealm Online !",
         $creator->getPseudo(),
         $character->getName(),
         $reason
