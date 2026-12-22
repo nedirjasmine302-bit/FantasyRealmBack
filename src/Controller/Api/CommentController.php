@@ -311,12 +311,7 @@ class CommentController extends AbstractController
         $characterName
       ));
 
-    try {
-      $mailer->send($mail);
-    } catch (\Throwable $e) {
-      // Un mail qui échoue ne doit pas bloquer la modération.
-      error_log('Echec envoi mail (validation commentaire) : ' . $e->getMessage());
-    }
+    $mailer->send($mail);
   }
 
 
@@ -343,12 +338,7 @@ class CommentController extends AbstractController
         $reason
       ));
 
-    try {
-      $mailer->send($mail);
-    } catch (\Throwable $e) {
-      // Un mail qui échoue ne doit pas bloquer la modération.
-      error_log('Echec envoi mail (refus commentaire) : ' . $e->getMessage());
-    }
+    $mailer->send($mail);
   }
 
 
