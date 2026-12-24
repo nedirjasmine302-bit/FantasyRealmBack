@@ -8,6 +8,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/api', name: 'api_')]
@@ -15,8 +16,21 @@ class ContactController extends AbstractController
 {
   // Pour envoyer un message au support
   #[Route('/contact', name: 'contact_send', methods: ['POST'])]
-  public function send(Request $request, MailerInterface $mailer): JsonResponse
+  public function send(Request $request, MailerInterface $mailer, RateLimiterFactory $sensitiveLimiter): JsonResponse
   {
+    $limiter = $sensitiveLimiter->create($request->getClientIp());
+    $limit = $limiter->consume(1);
+
+    if (!$limit->isAccepted()) {
+      return $this->json([
+        'status' => 429,
+        'data' => [
+          'success' => false,
+          'message' => 'Trop de tentatives. Réessayez dans quelques instants.'
+        ]
+      ], 429);
+    }
+
     $data = json_decode($request->getContent(), true) ?? [];
     $user = $this->getUser();
 
